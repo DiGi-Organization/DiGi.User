@@ -140,6 +140,181 @@ public DiGi.User.Enums.UserLevel GetUserLevel();
 [UserLevel](DiGi.User.Enums.md#DiGi.User.Enums.UserLevel 'DiGi\.User\.Enums\.UserLevel')  
 The corresponding [UserLevel](DiGi.User.Enums.md#DiGi.User.Enums.UserLevel 'DiGi\.User\.Enums\.UserLevel') enum value\.
 
+<a name='DiGi.User.Classes.UserAccessToken'></a>
+
+## UserAccessToken Class
+
+Describes one personal access token of a user: a long\-lived, revocable, scope\-limited credential a script or an AI model presents instead of the user's one\-hour session token\.
+
+The secret itself is never part of this object: it is shown once when the token is created and only its SHA-256 hash is stored, beside this description, in the `user_access_tokens` table.
+
+```csharp
+public class UserAccessToken : DiGi.Core.Classes.SerializableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → UserAccessToken
+### Constructors
+
+<a name='DiGi.User.Classes.UserAccessToken.UserAccessToken(DiGi.User.Classes.UserAccessToken)'></a>
+
+## UserAccessToken\(UserAccessToken\) Constructor
+
+Initializes a new instance of the [UserAccessToken](DiGi.User.Classes.md#DiGi.User.Classes.UserAccessToken 'DiGi\.User\.Classes\.UserAccessToken') class as a copy of another instance\.
+
+```csharp
+public UserAccessToken(DiGi.User.Classes.UserAccessToken? userAccessToken);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.UserAccessToken.UserAccessToken(DiGi.User.Classes.UserAccessToken).userAccessToken'></a>
+
+`userAccessToken` [UserAccessToken](DiGi.User.Classes.md#DiGi.User.Classes.UserAccessToken 'DiGi\.User\.Classes\.UserAccessToken')
+
+The token description to copy, or null for an empty instance\.
+
+<a name='DiGi.User.Classes.UserAccessToken.UserAccessToken(System.Guid,string,string,System.DateTimeOffset,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_)'></a>
+
+## UserAccessToken\(Guid, string, string, DateTimeOffset, DateTimeOffset, Nullable\<DateTimeOffset\>\) Constructor
+
+Initializes a new instance of the [UserAccessToken](DiGi.User.Classes.md#DiGi.User.Classes.UserAccessToken 'DiGi\.User\.Classes\.UserAccessToken') class\.
+
+```csharp
+public UserAccessToken(System.Guid id, string? name, string? scope, System.DateTimeOffset createdAt, System.DateTimeOffset expiresAt, System.Nullable<System.DateTimeOffset> revokedAt);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.UserAccessToken.UserAccessToken(System.Guid,string,string,System.DateTimeOffset,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The identifier of the token, by which its owner lists and revokes it\.
+
+<a name='DiGi.User.Classes.UserAccessToken.UserAccessToken(System.Guid,string,string,System.DateTimeOffset,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The label the owner gave the token, such as the name of the tool that uses it\.
+
+<a name='DiGi.User.Classes.UserAccessToken.UserAccessToken(System.Guid,string,string,System.DateTimeOffset,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).scope'></a>
+
+`scope` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The scope the token is limited to; a route accepts the token only for the scope it names\.
+
+<a name='DiGi.User.Classes.UserAccessToken.UserAccessToken(System.Guid,string,string,System.DateTimeOffset,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).createdAt'></a>
+
+`createdAt` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+When the token was created\.
+
+<a name='DiGi.User.Classes.UserAccessToken.UserAccessToken(System.Guid,string,string,System.DateTimeOffset,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).expiresAt'></a>
+
+`expiresAt` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+When the token stops being accepted\.
+
+<a name='DiGi.User.Classes.UserAccessToken.UserAccessToken(System.Guid,string,string,System.DateTimeOffset,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_).revokedAt'></a>
+
+`revokedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+When the owner revoked the token, or null while it is not revoked\.
+
+<a name='DiGi.User.Classes.UserAccessToken.UserAccessToken(System.Text.Json.Nodes.JsonObject)'></a>
+
+## UserAccessToken\(JsonObject\) Constructor
+
+Initializes a new instance of the [UserAccessToken](DiGi.User.Classes.md#DiGi.User.Classes.UserAccessToken 'DiGi\.User\.Classes\.UserAccessToken') class from its JSON representation\.
+
+```csharp
+public UserAccessToken(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.UserAccessToken.UserAccessToken(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.User.Classes.UserAccessToken.CreatedAt'></a>
+
+## UserAccessToken\.CreatedAt Property
+
+Gets when the token was created\.
+
+```csharp
+public System.DateTimeOffset CreatedAt { get; }
+```
+
+#### Property Value
+[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+<a name='DiGi.User.Classes.UserAccessToken.ExpiresAt'></a>
+
+## UserAccessToken\.ExpiresAt Property
+
+Gets when the token stops being accepted\.
+
+```csharp
+public System.DateTimeOffset ExpiresAt { get; }
+```
+
+#### Property Value
+[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+<a name='DiGi.User.Classes.UserAccessToken.Id'></a>
+
+## UserAccessToken\.Id Property
+
+Gets the identifier of the token, by which its owner lists and revokes it\.
+
+```csharp
+public System.Guid Id { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.User.Classes.UserAccessToken.Name'></a>
+
+## UserAccessToken\.Name Property
+
+Gets the label the owner gave the token\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.User.Classes.UserAccessToken.RevokedAt'></a>
+
+## UserAccessToken\.RevokedAt Property
+
+Gets when the owner revoked the token, or null while it is not revoked\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> RevokedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.User.Classes.UserAccessToken.Scope'></a>
+
+## UserAccessToken\.Scope Property
+
+Gets the scope the token is limited to\.
+
+```csharp
+public string? Scope { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.User.Classes.UserCredential'></a>
 
 ## UserCredential Class
