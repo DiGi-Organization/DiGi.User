@@ -547,3 +547,410 @@ public string? Password { get; private set; }
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.User.Classes.UserModel'></a>
+
+## UserModel Class
+
+Describes one AI model a user connected for the DiGi assistants: a cloud service with the user's own key, or a model on the user's own computer\.
+
+The key is never part of this object, only its last characters ([KeyHint](DiGi.User.Classes.md#DiGi.User.Classes.UserModel.KeyHint 'DiGi\.User\.Classes\.UserModel\.KeyHint')); the encrypted key is a separate [UserModelKey](DiGi.User.Classes.md#DiGi.User.Classes.UserModelKey 'DiGi\.User\.Classes\.UserModelKey').
+
+```csharp
+public class UserModel : DiGi.Core.Classes.SerializableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → UserModel
+### Constructors
+
+<a name='DiGi.User.Classes.UserModel.UserModel(DiGi.User.Classes.UserModel)'></a>
+
+## UserModel\(UserModel\) Constructor
+
+Initializes a new instance of the [UserModel](DiGi.User.Classes.md#DiGi.User.Classes.UserModel 'DiGi\.User\.Classes\.UserModel') class as a copy of another instance\.
+
+```csharp
+public UserModel(DiGi.User.Classes.UserModel? userModel);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.UserModel.UserModel(DiGi.User.Classes.UserModel).userModel'></a>
+
+`userModel` [UserModel](DiGi.User.Classes.md#DiGi.User.Classes.UserModel 'DiGi\.User\.Classes\.UserModel')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.User.Classes.UserModel.UserModel(System.Guid,DiGi.User.Enums.UserModelKind,string,string,string,string,System.Nullable_System.Guid_,bool,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,DiGi.User.Enums.UserModelTestResult)'></a>
+
+## UserModel\(Guid, UserModelKind, string, string, string, string, Nullable\<Guid\>, bool, DateTimeOffset, Nullable\<DateTimeOffset\>, Nullable\<DateTimeOffset\>, UserModelTestResult\) Constructor
+
+Initializes a new instance of the [UserModel](DiGi.User.Classes.md#DiGi.User.Classes.UserModel 'DiGi\.User\.Classes\.UserModel') class\.
+
+```csharp
+public UserModel(System.Guid id, DiGi.User.Enums.UserModelKind kind, string? name, string? provider, string? model, string? keyHint, System.Nullable<System.Guid> nodeId, bool isDefault, System.DateTimeOffset createdAt, System.Nullable<System.DateTimeOffset> lastUsedAt, System.Nullable<System.DateTimeOffset> testedAt, DiGi.User.Enums.UserModelTestResult testResult);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.UserModel.UserModel(System.Guid,DiGi.User.Enums.UserModelKind,string,string,string,string,System.Nullable_System.Guid_,bool,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,DiGi.User.Enums.UserModelTestResult).id'></a>
+
+`id` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The identifier of the connection\. The web server chooses it, because the encrypted key is bound to it\.
+
+<a name='DiGi.User.Classes.UserModel.UserModel(System.Guid,DiGi.User.Enums.UserModelKind,string,string,string,string,System.Nullable_System.Guid_,bool,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,DiGi.User.Enums.UserModelTestResult).kind'></a>
+
+`kind` [UserModelKind](DiGi.User.Enums.md#DiGi.User.Enums.UserModelKind 'DiGi\.User\.Enums\.UserModelKind')
+
+Where the model runs\.
+
+<a name='DiGi.User.Classes.UserModel.UserModel(System.Guid,DiGi.User.Enums.UserModelKind,string,string,string,string,System.Nullable_System.Guid_,bool,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,DiGi.User.Enums.UserModelTestResult).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name the user gave the connection, unique within the account\.
+
+<a name='DiGi.User.Classes.UserModel.UserModel(System.Guid,DiGi.User.Enums.UserModelKind,string,string,string,string,System.Nullable_System.Guid_,bool,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,DiGi.User.Enums.UserModelTestResult).provider'></a>
+
+`provider` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the cloud service, or null for a model on the user's own computer\.
+
+<a name='DiGi.User.Classes.UserModel.UserModel(System.Guid,DiGi.User.Enums.UserModelKind,string,string,string,string,System.Nullable_System.Guid_,bool,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,DiGi.User.Enums.UserModelTestResult).model'></a>
+
+`model` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The model, as the service or the local program names it\.
+
+<a name='DiGi.User.Classes.UserModel.UserModel(System.Guid,DiGi.User.Enums.UserModelKind,string,string,string,string,System.Nullable_System.Guid_,bool,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,DiGi.User.Enums.UserModelTestResult).keyHint'></a>
+
+`keyHint` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The last characters of the key, or null when there is none\.
+
+<a name='DiGi.User.Classes.UserModel.UserModel(System.Guid,DiGi.User.Enums.UserModelKind,string,string,string,string,System.Nullable_System.Guid_,bool,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,DiGi.User.Enums.UserModelTestResult).nodeId'></a>
+
+`nodeId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The machine the model runs on, or null for a cloud service\.
+
+<a name='DiGi.User.Classes.UserModel.UserModel(System.Guid,DiGi.User.Enums.UserModelKind,string,string,string,string,System.Nullable_System.Guid_,bool,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,DiGi.User.Enums.UserModelTestResult).isDefault'></a>
+
+`isDefault` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether new chats start with this model\.
+
+<a name='DiGi.User.Classes.UserModel.UserModel(System.Guid,DiGi.User.Enums.UserModelKind,string,string,string,string,System.Nullable_System.Guid_,bool,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,DiGi.User.Enums.UserModelTestResult).createdAt'></a>
+
+`createdAt` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+When the connection was added\.
+
+<a name='DiGi.User.Classes.UserModel.UserModel(System.Guid,DiGi.User.Enums.UserModelKind,string,string,string,string,System.Nullable_System.Guid_,bool,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,DiGi.User.Enums.UserModelTestResult).lastUsedAt'></a>
+
+`lastUsedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+When the connection was last used, or null\.
+
+<a name='DiGi.User.Classes.UserModel.UserModel(System.Guid,DiGi.User.Enums.UserModelKind,string,string,string,string,System.Nullable_System.Guid_,bool,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,DiGi.User.Enums.UserModelTestResult).testedAt'></a>
+
+`testedAt` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+When the connection was last tested, or null\.
+
+<a name='DiGi.User.Classes.UserModel.UserModel(System.Guid,DiGi.User.Enums.UserModelKind,string,string,string,string,System.Nullable_System.Guid_,bool,System.DateTimeOffset,System.Nullable_System.DateTimeOffset_,System.Nullable_System.DateTimeOffset_,DiGi.User.Enums.UserModelTestResult).testResult'></a>
+
+`testResult` [UserModelTestResult](DiGi.User.Enums.md#DiGi.User.Enums.UserModelTestResult 'DiGi\.User\.Enums\.UserModelTestResult')
+
+The outcome of the last test\.
+
+<a name='DiGi.User.Classes.UserModel.UserModel(System.Text.Json.Nodes.JsonObject)'></a>
+
+## UserModel\(JsonObject\) Constructor
+
+Initializes a new instance of the [UserModel](DiGi.User.Classes.md#DiGi.User.Classes.UserModel 'DiGi\.User\.Classes\.UserModel') class from its JSON representation\.
+
+```csharp
+public UserModel(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.UserModel.UserModel(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.User.Classes.UserModel.CreatedAt'></a>
+
+## UserModel\.CreatedAt Property
+
+Gets when the connection was added\.
+
+```csharp
+public System.DateTimeOffset CreatedAt { get; }
+```
+
+#### Property Value
+[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+<a name='DiGi.User.Classes.UserModel.Id'></a>
+
+## UserModel\.Id Property
+
+Gets the identifier of the connection\.
+
+```csharp
+public System.Guid Id { get; }
+```
+
+#### Property Value
+[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+<a name='DiGi.User.Classes.UserModel.IsDefault'></a>
+
+## UserModel\.IsDefault Property
+
+Gets a value indicating whether new chats start with this model\.
+
+```csharp
+public bool IsDefault { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.User.Classes.UserModel.KeyHint'></a>
+
+## UserModel\.KeyHint Property
+
+Gets the last characters of the key, or null when there is none\.
+
+```csharp
+public string? KeyHint { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.User.Classes.UserModel.Kind'></a>
+
+## UserModel\.Kind Property
+
+Gets where the model runs\.
+
+```csharp
+public DiGi.User.Enums.UserModelKind Kind { get; }
+```
+
+#### Property Value
+[UserModelKind](DiGi.User.Enums.md#DiGi.User.Enums.UserModelKind 'DiGi\.User\.Enums\.UserModelKind')
+
+<a name='DiGi.User.Classes.UserModel.LastUsedAt'></a>
+
+## UserModel\.LastUsedAt Property
+
+Gets when the connection was last used, or null\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> LastUsedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.User.Classes.UserModel.Model'></a>
+
+## UserModel\.Model Property
+
+Gets the model, as the service or the local program names it\.
+
+```csharp
+public string? Model { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.User.Classes.UserModel.Name'></a>
+
+## UserModel\.Name Property
+
+Gets the name the user gave the connection\.
+
+```csharp
+public string? Name { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.User.Classes.UserModel.NodeId'></a>
+
+## UserModel\.NodeId Property
+
+Gets the machine the model runs on, or null for a cloud service\.
+
+```csharp
+public System.Nullable<System.Guid> NodeId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.User.Classes.UserModel.Provider'></a>
+
+## UserModel\.Provider Property
+
+Gets the name of the cloud service, or null for a model on the user's own computer\.
+
+```csharp
+public string? Provider { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.User.Classes.UserModel.TestedAt'></a>
+
+## UserModel\.TestedAt Property
+
+Gets when the connection was last tested, or null\.
+
+```csharp
+public System.Nullable<System.DateTimeOffset> TestedAt { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.User.Classes.UserModel.TestResult'></a>
+
+## UserModel\.TestResult Property
+
+Gets the outcome of the last test\.
+
+```csharp
+public DiGi.User.Enums.UserModelTestResult TestResult { get; }
+```
+
+#### Property Value
+[UserModelTestResult](DiGi.User.Enums.md#DiGi.User.Enums.UserModelTestResult 'DiGi\.User\.Enums\.UserModelTestResult')
+
+<a name='DiGi.User.Classes.UserModelKey'></a>
+
+## UserModelKey Class
+
+The API key of an AI model connected by a user \([UserModel](DiGi.User.Classes.md#DiGi.User.Classes.UserModel 'DiGi\.User\.Classes\.UserModel')\), encrypted by the web server\.
+
+Only the web server holds the secret that opens it. The user service stores and returns these values without being able to read the key. The key is bound to its account, connection and service, so it does not open in another row.
+
+```csharp
+public class UserModelKey : DiGi.Core.Classes.SerializableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → UserModelKey
+### Constructors
+
+<a name='DiGi.User.Classes.UserModelKey.UserModelKey(DiGi.User.Classes.UserModelKey)'></a>
+
+## UserModelKey\(UserModelKey\) Constructor
+
+Initializes a new instance of the [UserModelKey](DiGi.User.Classes.md#DiGi.User.Classes.UserModelKey 'DiGi\.User\.Classes\.UserModelKey') class as a copy of another instance\.
+
+```csharp
+public UserModelKey(DiGi.User.Classes.UserModelKey? userModelKey);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.UserModelKey.UserModelKey(DiGi.User.Classes.UserModelKey).userModelKey'></a>
+
+`userModelKey` [UserModelKey](DiGi.User.Classes.md#DiGi.User.Classes.UserModelKey 'DiGi\.User\.Classes\.UserModelKey')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.User.Classes.UserModelKey.UserModelKey(string,string,int)'></a>
+
+## UserModelKey\(string, string, int\) Constructor
+
+Initializes a new instance of the [UserModelKey](DiGi.User.Classes.md#DiGi.User.Classes.UserModelKey 'DiGi\.User\.Classes\.UserModelKey') class\.
+
+```csharp
+public UserModelKey(string? encrypted, string? nonce, int version);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.UserModelKey.UserModelKey(string,string,int).encrypted'></a>
+
+`encrypted` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The AES\-256\-GCM ciphertext followed by its 16\-byte tag, as Base64\.
+
+<a name='DiGi.User.Classes.UserModelKey.UserModelKey(string,string,int).nonce'></a>
+
+`nonce` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The 12\-byte nonce of the encryption, as Base64\.
+
+<a name='DiGi.User.Classes.UserModelKey.UserModelKey(string,string,int).version'></a>
+
+`version` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of the web server's secret the key was encrypted with\.
+
+<a name='DiGi.User.Classes.UserModelKey.UserModelKey(System.Text.Json.Nodes.JsonObject)'></a>
+
+## UserModelKey\(JsonObject\) Constructor
+
+Initializes a new instance of the [UserModelKey](DiGi.User.Classes.md#DiGi.User.Classes.UserModelKey 'DiGi\.User\.Classes\.UserModelKey') class from its JSON representation\.
+
+```csharp
+public UserModelKey(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.UserModelKey.UserModelKey(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.User.Classes.UserModelKey.Encrypted'></a>
+
+## UserModelKey\.Encrypted Property
+
+Gets the AES\-256\-GCM ciphertext followed by its 16\-byte tag, as Base64\.
+
+```csharp
+public string? Encrypted { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.User.Classes.UserModelKey.Nonce'></a>
+
+## UserModelKey\.Nonce Property
+
+Gets the 12\-byte nonce of the encryption, as Base64\.
+
+```csharp
+public string? Nonce { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.User.Classes.UserModelKey.Version'></a>
+
+## UserModelKey\.Version Property
+
+Gets the number of the web server's secret the key was encrypted with\.
+
+```csharp
+public int Version { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
