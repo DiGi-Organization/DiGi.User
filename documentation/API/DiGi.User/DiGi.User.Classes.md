@@ -146,7 +146,7 @@ public long Minimum { get; }
 
 The effective value of one assistant setting for one account, and where it comes from: the operator's value for this account, else the one for everybody, else the default \- then the stricter of that and the account's own value\.
 
-Carries the range and the account's own value beside the effective one, so a page can show the limit, its range and the value the user typed without a second read.
+Carries the value stored at each level, the range and the account's own value beside the effective one, so a page or the tray can show the limit, its range and what each level holds without a second read.
 
 ```csharp
 public class AssistantSettingResult : DiGi.Core.Classes.SerializableObject
@@ -172,60 +172,72 @@ public AssistantSettingResult(DiGi.User.Classes.AssistantSettingResult? assistan
 
 The instance to copy, or null for an empty instance\.
 
-<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long)'></a>
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long)'></a>
 
-## AssistantSettingResult\(string, long, AssistantSettingSource, long, Nullable\<long\>, long, long, long\) Constructor
+## AssistantSettingResult\(string, long, AssistantSettingSource, long, Nullable\<long\>, Nullable\<long\>, Nullable\<long\>, long, long, long\) Constructor
 
 Initializes a new instance of the [AssistantSettingResult](DiGi.User.Classes.md#DiGi.User.Classes.AssistantSettingResult 'DiGi\.User\.Classes\.AssistantSettingResult') class\.
 
 ```csharp
-public AssistantSettingResult(string? key, long value, DiGi.User.Enums.AssistantSettingSource source, long allowed, System.Nullable<long> ownValue, long defaultValue, long minimum, long maximum);
+public AssistantSettingResult(string? key, long value, DiGi.User.Enums.AssistantSettingSource source, long allowed, System.Nullable<long> platformValue, System.Nullable<long> accountValue, System.Nullable<long> ownValue, long defaultValue, long minimum, long maximum);
 ```
 #### Parameters
 
-<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).key'></a>
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long).key'></a>
 
 `key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 The name of the key\.
 
-<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).value'></a>
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long).value'></a>
 
 `value` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
-The effective value: the stricter of [allowed](DiGi.User.Classes.md#DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).allowed 'DiGi\.User\.Classes\.AssistantSettingResult\.AssistantSettingResult\(string, long, DiGi\.User\.Enums\.AssistantSettingSource, long, System\.Nullable\<long\>, long, long, long\)\.allowed') and [ownValue](DiGi.User.Classes.md#DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).ownValue 'DiGi\.User\.Classes\.AssistantSettingResult\.AssistantSettingResult\(string, long, DiGi\.User\.Enums\.AssistantSettingSource, long, System\.Nullable\<long\>, long, long, long\)\.ownValue')\.
+The effective value: the stricter of [allowed](DiGi.User.Classes.md#DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long).allowed 'DiGi\.User\.Classes\.AssistantSettingResult\.AssistantSettingResult\(string, long, DiGi\.User\.Enums\.AssistantSettingSource, long, System\.Nullable\<long\>, System\.Nullable\<long\>, System\.Nullable\<long\>, long, long, long\)\.allowed') and [ownValue](DiGi.User.Classes.md#DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long).ownValue 'DiGi\.User\.Classes\.AssistantSettingResult\.AssistantSettingResult\(string, long, DiGi\.User\.Enums\.AssistantSettingSource, long, System\.Nullable\<long\>, System\.Nullable\<long\>, System\.Nullable\<long\>, long, long, long\)\.ownValue')\.
 
-<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).source'></a>
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long).source'></a>
 
 `source` [AssistantSettingSource](DiGi.User.Enums.md#DiGi.User.Enums.AssistantSettingSource 'DiGi\.User\.Enums\.AssistantSettingSource')
 
 Where the effective value comes from; [Undefined](DiGi.User.Enums.md#DiGi.User.Enums.AssistantSettingSource.Undefined 'DiGi\.User\.Enums\.AssistantSettingSource\.Undefined') when it is the default, and [User](DiGi.User.Enums.md#DiGi.User.Enums.AssistantSettingSource.User 'DiGi\.User\.Enums\.AssistantSettingSource\.User') only when the account's own value is strictly the stricter one\.
 
-<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).allowed'></a>
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long).allowed'></a>
 
 `allowed` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 The allowed value: the operator's value for this account, else the one for everybody, else the default\.
 
-<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).ownValue'></a>
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long).platformValue'></a>
+
+`platformValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The value for everybody as it is stored, or null when there is none\.
+
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long).accountValue'></a>
+
+`accountValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The operator's value for this account as it is stored, or null when there is none\.
+
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long).ownValue'></a>
 
 `ownValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The account's own stored value, kept as typed, or null when there is none\.
 
-<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).defaultValue'></a>
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long).defaultValue'></a>
 
 `defaultValue` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 The value that counts when nobody stored one\.
 
-<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).minimum'></a>
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long).minimum'></a>
 
 `minimum` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 The smallest value the key accepts\.
 
-<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).maximum'></a>
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,System.Nullable_long_,System.Nullable_long_,long,long,long).maximum'></a>
 
 `maximum` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
@@ -248,6 +260,19 @@ public AssistantSettingResult(System.Text.Json.Nodes.JsonObject? jsonObject);
 
 The JSON object to read\.
 ### Properties
+
+<a name='DiGi.User.Classes.AssistantSettingResult.AccountValue'></a>
+
+## AssistantSettingResult\.AccountValue Property
+
+Gets the operator's value for this account as it is stored, or null when there is none\.
+
+```csharp
+public System.Nullable<long> AccountValue { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 <a name='DiGi.User.Classes.AssistantSettingResult.Allowed'></a>
 
@@ -322,6 +347,19 @@ Gets the account's own stored value, or null when there is none\.
 
 ```csharp
 public System.Nullable<long> OwnValue { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.User.Classes.AssistantSettingResult.PlatformValue'></a>
+
+## AssistantSettingResult\.PlatformValue Property
+
+Gets the value for everybody as it is stored, or null when there is none\.
+
+```csharp
+public System.Nullable<long> PlatformValue { get; }
 ```
 
 #### Property Value

@@ -6,7 +6,7 @@ namespace DiGi.User.Classes
 {
     /// <summary>
     /// The effective value of one assistant setting for one account, and where it comes from: the operator's value for this account, else the one for everybody, else the default - then the stricter of that and the account's own value.
-    /// <para>Carries the range and the account's own value beside the effective one, so a page can show the limit, its range and the value the user typed without a second read.</para>
+    /// <para>Carries the value stored at each level, the range and the account's own value beside the effective one, so a page or the tray can show the limit, its range and what each level holds without a second read.</para>
     /// </summary>
     public class AssistantSettingResult : Core.Classes.SerializableObject
     {
@@ -21,6 +21,12 @@ namespace DiGi.User.Classes
 
         [JsonInclude, JsonPropertyName(nameof(Allowed))]
         private readonly long allowed;
+
+        [JsonInclude, JsonPropertyName(nameof(PlatformValue))]
+        private readonly long? platformValue;
+
+        [JsonInclude, JsonPropertyName(nameof(AccountValue))]
+        private readonly long? accountValue;
 
         [JsonInclude, JsonPropertyName(nameof(OwnValue))]
         private readonly long? ownValue;
@@ -41,17 +47,21 @@ namespace DiGi.User.Classes
         /// <param name="value">The effective value: the stricter of <paramref name="allowed"/> and <paramref name="ownValue"/>.</param>
         /// <param name="source">Where the effective value comes from; <see cref="AssistantSettingSource.Undefined"/> when it is the default, and <see cref="AssistantSettingSource.User"/> only when the account's own value is strictly the stricter one.</param>
         /// <param name="allowed">The allowed value: the operator's value for this account, else the one for everybody, else the default.</param>
+        /// <param name="platformValue">The value for everybody as it is stored, or null when there is none.</param>
+        /// <param name="accountValue">The operator's value for this account as it is stored, or null when there is none.</param>
         /// <param name="ownValue">The account's own stored value, kept as typed, or null when there is none.</param>
         /// <param name="defaultValue">The value that counts when nobody stored one.</param>
         /// <param name="minimum">The smallest value the key accepts.</param>
         /// <param name="maximum">The largest value the key accepts.</param>
-        public AssistantSettingResult(string? key, long value, AssistantSettingSource source, long allowed, long? ownValue, long defaultValue, long minimum, long maximum)
+        public AssistantSettingResult(string? key, long value, AssistantSettingSource source, long allowed, long? platformValue, long? accountValue, long? ownValue, long defaultValue, long minimum, long maximum)
             : base()
         {
             this.key = key;
             this.value = value;
             this.source = source;
             this.allowed = allowed;
+            this.platformValue = platformValue;
+            this.accountValue = accountValue;
             this.ownValue = ownValue;
             this.defaultValue = defaultValue;
             this.minimum = minimum;
@@ -71,6 +81,8 @@ namespace DiGi.User.Classes
                 value = assistantSettingResult.value;
                 source = assistantSettingResult.source;
                 allowed = assistantSettingResult.allowed;
+                platformValue = assistantSettingResult.platformValue;
+                accountValue = assistantSettingResult.accountValue;
                 ownValue = assistantSettingResult.ownValue;
                 defaultValue = assistantSettingResult.defaultValue;
                 minimum = assistantSettingResult.minimum;
@@ -110,6 +122,18 @@ namespace DiGi.User.Classes
         /// </summary>
         [JsonIgnore]
         public long Allowed => allowed;
+
+        /// <summary>
+        /// Gets the value for everybody as it is stored, or null when there is none.
+        /// </summary>
+        [JsonIgnore]
+        public long? PlatformValue => platformValue;
+
+        /// <summary>
+        /// Gets the operator's value for this account as it is stored, or null when there is none.
+        /// </summary>
+        [JsonIgnore]
+        public long? AccountValue => accountValue;
 
         /// <summary>
         /// Gets the account's own stored value, or null when there is none.
