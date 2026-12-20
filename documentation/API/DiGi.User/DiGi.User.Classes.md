@@ -3,6 +3,493 @@
 ## DiGi\.User\.Classes Namespace
 ### Classes
 
+<a name='DiGi.User.Classes.AssistantSettingDefinition'></a>
+
+## AssistantSettingDefinition Class
+
+One key of the assistant settings list: its name, its default and the range the value may take\.
+
+The list itself is code, not data ([AssistantSettingDefinitions\(\)](DiGi.User.md#DiGi.User.Create.AssistantSettingDefinitions() 'DiGi\.User\.Create\.AssistantSettingDefinitions\(\)')), so a new installation behaves exactly as the documents describe and a page can name the range in a refusal. No stored row means the default counts.
+
+```csharp
+public class AssistantSettingDefinition : DiGi.Core.Classes.SerializableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → AssistantSettingDefinition
+### Constructors
+
+<a name='DiGi.User.Classes.AssistantSettingDefinition.AssistantSettingDefinition(DiGi.User.Classes.AssistantSettingDefinition)'></a>
+
+## AssistantSettingDefinition\(AssistantSettingDefinition\) Constructor
+
+Initializes a new instance of the [AssistantSettingDefinition](DiGi.User.Classes.md#DiGi.User.Classes.AssistantSettingDefinition 'DiGi\.User\.Classes\.AssistantSettingDefinition') class as a copy of another instance\.
+
+```csharp
+public AssistantSettingDefinition(DiGi.User.Classes.AssistantSettingDefinition? assistantSettingDefinition);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.AssistantSettingDefinition.AssistantSettingDefinition(DiGi.User.Classes.AssistantSettingDefinition).assistantSettingDefinition'></a>
+
+`assistantSettingDefinition` [AssistantSettingDefinition](DiGi.User.Classes.md#DiGi.User.Classes.AssistantSettingDefinition 'DiGi\.User\.Classes\.AssistantSettingDefinition')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.User.Classes.AssistantSettingDefinition.AssistantSettingDefinition(string,long,long,long)'></a>
+
+## AssistantSettingDefinition\(string, long, long, long\) Constructor
+
+Initializes a new instance of the [AssistantSettingDefinition](DiGi.User.Classes.md#DiGi.User.Classes.AssistantSettingDefinition 'DiGi\.User\.Classes\.AssistantSettingDefinition') class\.
+
+```csharp
+public AssistantSettingDefinition(string? key, long defaultValue, long minimum, long maximum);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.AssistantSettingDefinition.AssistantSettingDefinition(string,long,long,long).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the key, from the list in code\. Keys are added, never renamed\.
+
+<a name='DiGi.User.Classes.AssistantSettingDefinition.AssistantSettingDefinition(string,long,long,long).defaultValue'></a>
+
+`defaultValue` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The value that counts when nobody stored one\.
+
+<a name='DiGi.User.Classes.AssistantSettingDefinition.AssistantSettingDefinition(string,long,long,long).minimum'></a>
+
+`minimum` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The smallest value the key accepts\.
+
+<a name='DiGi.User.Classes.AssistantSettingDefinition.AssistantSettingDefinition(string,long,long,long).maximum'></a>
+
+`maximum` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The largest value the key accepts\.
+
+<a name='DiGi.User.Classes.AssistantSettingDefinition.AssistantSettingDefinition(System.Text.Json.Nodes.JsonObject)'></a>
+
+## AssistantSettingDefinition\(JsonObject\) Constructor
+
+Initializes a new instance of the [AssistantSettingDefinition](DiGi.User.Classes.md#DiGi.User.Classes.AssistantSettingDefinition 'DiGi\.User\.Classes\.AssistantSettingDefinition') class from its JSON representation\.
+
+```csharp
+public AssistantSettingDefinition(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.AssistantSettingDefinition.AssistantSettingDefinition(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.User.Classes.AssistantSettingDefinition.DefaultValue'></a>
+
+## AssistantSettingDefinition\.DefaultValue Property
+
+Gets the value that counts when nobody stored one\.
+
+```csharp
+public long DefaultValue { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.User.Classes.AssistantSettingDefinition.Key'></a>
+
+## AssistantSettingDefinition\.Key Property
+
+Gets the name of the key\.
+
+```csharp
+public string? Key { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.User.Classes.AssistantSettingDefinition.Maximum'></a>
+
+## AssistantSettingDefinition\.Maximum Property
+
+Gets the largest value the key accepts\.
+
+```csharp
+public long Maximum { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.User.Classes.AssistantSettingDefinition.Minimum'></a>
+
+## AssistantSettingDefinition\.Minimum Property
+
+Gets the smallest value the key accepts\.
+
+```csharp
+public long Minimum { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.User.Classes.AssistantSettingResult'></a>
+
+## AssistantSettingResult Class
+
+The effective value of one assistant setting for one account, and where it comes from: the operator's value for this account, else the one for everybody, else the default \- then the stricter of that and the account's own value\.
+
+Carries the range and the account's own value beside the effective one, so a page can show the limit, its range and the value the user typed without a second read.
+
+```csharp
+public class AssistantSettingResult : DiGi.Core.Classes.SerializableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → AssistantSettingResult
+### Constructors
+
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(DiGi.User.Classes.AssistantSettingResult)'></a>
+
+## AssistantSettingResult\(AssistantSettingResult\) Constructor
+
+Initializes a new instance of the [AssistantSettingResult](DiGi.User.Classes.md#DiGi.User.Classes.AssistantSettingResult 'DiGi\.User\.Classes\.AssistantSettingResult') class as a copy of another instance\.
+
+```csharp
+public AssistantSettingResult(DiGi.User.Classes.AssistantSettingResult? assistantSettingResult);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(DiGi.User.Classes.AssistantSettingResult).assistantSettingResult'></a>
+
+`assistantSettingResult` [AssistantSettingResult](DiGi.User.Classes.md#DiGi.User.Classes.AssistantSettingResult 'DiGi\.User\.Classes\.AssistantSettingResult')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long)'></a>
+
+## AssistantSettingResult\(string, long, AssistantSettingSource, long, Nullable\<long\>, long, long, long\) Constructor
+
+Initializes a new instance of the [AssistantSettingResult](DiGi.User.Classes.md#DiGi.User.Classes.AssistantSettingResult 'DiGi\.User\.Classes\.AssistantSettingResult') class\.
+
+```csharp
+public AssistantSettingResult(string? key, long value, DiGi.User.Enums.AssistantSettingSource source, long allowed, System.Nullable<long> ownValue, long defaultValue, long minimum, long maximum);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the key\.
+
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).value'></a>
+
+`value` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The effective value: the stricter of [allowed](DiGi.User.Classes.md#DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).allowed 'DiGi\.User\.Classes\.AssistantSettingResult\.AssistantSettingResult\(string, long, DiGi\.User\.Enums\.AssistantSettingSource, long, System\.Nullable\<long\>, long, long, long\)\.allowed') and [ownValue](DiGi.User.Classes.md#DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).ownValue 'DiGi\.User\.Classes\.AssistantSettingResult\.AssistantSettingResult\(string, long, DiGi\.User\.Enums\.AssistantSettingSource, long, System\.Nullable\<long\>, long, long, long\)\.ownValue')\.
+
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).source'></a>
+
+`source` [AssistantSettingSource](DiGi.User.Enums.md#DiGi.User.Enums.AssistantSettingSource 'DiGi\.User\.Enums\.AssistantSettingSource')
+
+Where the effective value comes from; [Undefined](DiGi.User.Enums.md#DiGi.User.Enums.AssistantSettingSource.Undefined 'DiGi\.User\.Enums\.AssistantSettingSource\.Undefined') when it is the default, and [User](DiGi.User.Enums.md#DiGi.User.Enums.AssistantSettingSource.User 'DiGi\.User\.Enums\.AssistantSettingSource\.User') only when the account's own value is strictly the stricter one\.
+
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).allowed'></a>
+
+`allowed` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The allowed value: the operator's value for this account, else the one for everybody, else the default\.
+
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).ownValue'></a>
+
+`ownValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The account's own stored value, kept as typed, or null when there is none\.
+
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).defaultValue'></a>
+
+`defaultValue` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The value that counts when nobody stored one\.
+
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).minimum'></a>
+
+`minimum` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The smallest value the key accepts\.
+
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(string,long,DiGi.User.Enums.AssistantSettingSource,long,System.Nullable_long_,long,long,long).maximum'></a>
+
+`maximum` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The largest value the key accepts\.
+
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## AssistantSettingResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [AssistantSettingResult](DiGi.User.Classes.md#DiGi.User.Classes.AssistantSettingResult 'DiGi\.User\.Classes\.AssistantSettingResult') class from its JSON representation\.
+
+```csharp
+public AssistantSettingResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.AssistantSettingResult.AssistantSettingResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.User.Classes.AssistantSettingResult.Allowed'></a>
+
+## AssistantSettingResult\.Allowed Property
+
+Gets the allowed value: the operator's value for this account, else the one for everybody, else the default\.
+
+```csharp
+public long Allowed { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.User.Classes.AssistantSettingResult.DefaultValue'></a>
+
+## AssistantSettingResult\.DefaultValue Property
+
+Gets the value that counts when nobody stored one\.
+
+```csharp
+public long DefaultValue { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.User.Classes.AssistantSettingResult.Key'></a>
+
+## AssistantSettingResult\.Key Property
+
+Gets the name of the key\.
+
+```csharp
+public string? Key { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.User.Classes.AssistantSettingResult.Maximum'></a>
+
+## AssistantSettingResult\.Maximum Property
+
+Gets the largest value the key accepts\.
+
+```csharp
+public long Maximum { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.User.Classes.AssistantSettingResult.Minimum'></a>
+
+## AssistantSettingResult\.Minimum Property
+
+Gets the smallest value the key accepts\.
+
+```csharp
+public long Minimum { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.User.Classes.AssistantSettingResult.OwnValue'></a>
+
+## AssistantSettingResult\.OwnValue Property
+
+Gets the account's own stored value, or null when there is none\.
+
+```csharp
+public System.Nullable<long> OwnValue { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.User.Classes.AssistantSettingResult.Source'></a>
+
+## AssistantSettingResult\.Source Property
+
+Gets where the effective value comes from\.
+
+```csharp
+public DiGi.User.Enums.AssistantSettingSource Source { get; }
+```
+
+#### Property Value
+[AssistantSettingSource](DiGi.User.Enums.md#DiGi.User.Enums.AssistantSettingSource 'DiGi\.User\.Enums\.AssistantSettingSource')
+
+<a name='DiGi.User.Classes.AssistantSettingResult.Value'></a>
+
+## AssistantSettingResult\.Value Property
+
+Gets the effective value\.
+
+```csharp
+public long Value { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.User.Classes.AssistantUsage'></a>
+
+## AssistantUsage Class
+
+One account's assistant usage of one kind of model on one day: the totals of that day in the `assistant_usage` table, in UTC\.
+
+Own models and the operator's models are counted in separate rows, so a limit on one kind is not spent by the other. A day with no row counts as zero.
+
+```csharp
+public class AssistantUsage : DiGi.Core.Classes.SerializableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → AssistantUsage
+### Constructors
+
+<a name='DiGi.User.Classes.AssistantUsage.AssistantUsage(DiGi.User.Classes.AssistantUsage)'></a>
+
+## AssistantUsage\(AssistantUsage\) Constructor
+
+Initializes a new instance of the [AssistantUsage](DiGi.User.Classes.md#DiGi.User.Classes.AssistantUsage 'DiGi\.User\.Classes\.AssistantUsage') class as a copy of another instance\.
+
+```csharp
+public AssistantUsage(DiGi.User.Classes.AssistantUsage? assistantUsage);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.AssistantUsage.AssistantUsage(DiGi.User.Classes.AssistantUsage).assistantUsage'></a>
+
+`assistantUsage` [AssistantUsage](DiGi.User.Classes.md#DiGi.User.Classes.AssistantUsage 'DiGi\.User\.Classes\.AssistantUsage')
+
+The instance to copy, or null for an empty instance\.
+
+<a name='DiGi.User.Classes.AssistantUsage.AssistantUsage(System.DateTimeOffset,bool,long,long)'></a>
+
+## AssistantUsage\(DateTimeOffset, bool, long, long\) Constructor
+
+Initializes a new instance of the [AssistantUsage](DiGi.User.Classes.md#DiGi.User.Classes.AssistantUsage 'DiGi\.User\.Classes\.AssistantUsage') class\.
+
+```csharp
+public AssistantUsage(System.DateTimeOffset day, bool ownModel, long messages, long tokens);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.AssistantUsage.AssistantUsage(System.DateTimeOffset,bool,long,long).day'></a>
+
+`day` [System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+The day itself, as midnight UTC\.
+
+<a name='DiGi.User.Classes.AssistantUsage.AssistantUsage(System.DateTimeOffset,bool,long,long).ownModel'></a>
+
+`ownModel` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True for a model the user connected and pays for; false for the operator's models\.
+
+<a name='DiGi.User.Classes.AssistantUsage.AssistantUsage(System.DateTimeOffset,bool,long,long).messages'></a>
+
+`messages` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The messages of that day for that kind of model\.
+
+<a name='DiGi.User.Classes.AssistantUsage.AssistantUsage(System.DateTimeOffset,bool,long,long).tokens'></a>
+
+`tokens` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The tokens of that day for that kind of model\.
+
+<a name='DiGi.User.Classes.AssistantUsage.AssistantUsage(System.Text.Json.Nodes.JsonObject)'></a>
+
+## AssistantUsage\(JsonObject\) Constructor
+
+Initializes a new instance of the [AssistantUsage](DiGi.User.Classes.md#DiGi.User.Classes.AssistantUsage 'DiGi\.User\.Classes\.AssistantUsage') class from its JSON representation\.
+
+```csharp
+public AssistantUsage(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.User.Classes.AssistantUsage.AssistantUsage(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to read\.
+### Properties
+
+<a name='DiGi.User.Classes.AssistantUsage.Day'></a>
+
+## AssistantUsage\.Day Property
+
+Gets the day itself, as midnight UTC\.
+
+```csharp
+public System.DateTimeOffset Day { get; }
+```
+
+#### Property Value
+[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')
+
+<a name='DiGi.User.Classes.AssistantUsage.Messages'></a>
+
+## AssistantUsage\.Messages Property
+
+Gets the messages of that day for that kind of model\.
+
+```csharp
+public long Messages { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.User.Classes.AssistantUsage.OwnModel'></a>
+
+## AssistantUsage\.OwnModel Property
+
+Gets a value indicating whether the counts are for a model the user connected and pays for\.
+
+```csharp
+public bool OwnModel { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.User.Classes.AssistantUsage.Tokens'></a>
+
+## AssistantUsage\.Tokens Property
+
+Gets the tokens of that day for that kind of model\.
+
+```csharp
+public long Tokens { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
 <a name='DiGi.User.Classes.User'></a>
 
 ## User Class

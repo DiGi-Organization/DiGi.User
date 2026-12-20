@@ -38,6 +38,88 @@ Only models the user connected and pays for \([UserModel](DiGi.User.Classes.md#D
 
 Also the models the operator pays for\.
 
+<a name='DiGi.User.Enums.AssistantSettingChange'></a>
+
+## AssistantSettingChange Enum
+
+The outcome of writing or resetting an assistant setting value\.
+
+```csharp
+public enum AssistantSettingChange
+```
+### Fields
+
+<a name='DiGi.User.Enums.AssistantSettingChange.Undefined'></a>
+
+`Undefined` 0
+
+Nothing was attempted, because an argument was missing or does not belong together: a source that is not one of the three levels, a value for everybody with an account, or a value for one account without it\.
+
+<a name='DiGi.User.Enums.AssistantSettingChange.Done'></a>
+
+`Done` 1
+
+The value was stored, or the reset left the level without a value \- including when it already had none\.
+
+<a name='DiGi.User.Enums.AssistantSettingChange.NotFound'></a>
+
+`NotFound` 2
+
+The account does not exist, so no value can be stored for it\.
+
+<a name='DiGi.User.Enums.AssistantSettingChange.UnknownKey'></a>
+
+`UnknownKey` 3
+
+There is no such key in the list of assistant settings; the value is outside nothing, because the key defines no range\.
+
+<a name='DiGi.User.Enums.AssistantSettingChange.OutOfRange'></a>
+
+`OutOfRange` 4
+
+The value is outside the range of the key\. The range itself is in [AssistantSettingDefinition](DiGi.User.Classes.md#DiGi.User.Classes.AssistantSettingDefinition 'DiGi\.User\.Classes\.AssistantSettingDefinition'), so the caller can name it in the refusal\.
+
+<a name='DiGi.User.Enums.AssistantSettingChange.AboveAllowed'></a>
+
+`AboveAllowed` 5
+
+The account's own value would be looser than the allowed one, so this one is refused rather than stored\. An own value may be stricter than the allowed one or equal to it as typed, but never looser\.
+
+<a name='DiGi.User.Enums.AssistantSettingSource'></a>
+
+## AssistantSettingSource Enum
+
+Who an assistant setting value is for: the value for everybody, the Superuser's value for one account, or the account's own value\. Stored as a number in `assistant_setting.source`, so values are added, never renumbered; `Organization = 4` arrives with the organizations track\.
+
+```csharp
+public enum AssistantSettingSource
+```
+### Fields
+
+<a name='DiGi.User.Enums.AssistantSettingSource.Undefined'></a>
+
+`Undefined` 0
+
+No readable value\. Never stored: a stored value nobody knows reads as this and counts as no value at that level\.
+
+<a name='DiGi.User.Enums.AssistantSettingSource.Platform'></a>
+
+`Platform` 1
+
+The value for everybody, set by the operator \(`Platform`, `user_id` NULL\)\.
+
+<a name='DiGi.User.Enums.AssistantSettingSource.Account'></a>
+
+`Account` 2
+
+The operator's value for one account \(`Account`\), which stands in place of the value for everybody\.
+
+<a name='DiGi.User.Enums.AssistantSettingSource.User'></a>
+
+`User` 3
+
+The account's own value \(`User`\), kept as typed and never looser than the allowed one: a stricter value counts over it, an equal one changes nothing, and a looser one is refused\.
+
 <a name='DiGi.User.Enums.UserLevel'></a>
 
 ## UserLevel Enum
