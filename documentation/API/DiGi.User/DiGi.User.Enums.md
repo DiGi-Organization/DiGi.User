@@ -203,6 +203,12 @@ The account already has the maximum number of connections\.
 
 The identifier is already in use\.
 
+<a name='DiGi.User.Enums.UserModelChange.KeyVersionNotHigher'></a>
+
+`KeyVersionNotHigher` 6
+
+The key was not encrypted with a newer secret than the stored one, so nothing was changed\.
+
 <a name='DiGi.User.Enums.UserModelKind'></a>
 
 ## UserModelKind Enum

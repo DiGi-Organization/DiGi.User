@@ -37,5 +37,10 @@ namespace DiGi.User.Enums
         /// The identifier is already in use.
         /// </summary>
         [Description("Identifier taken")] IdentifierTaken = 5,
+
+        /// <summary>
+        /// The key was not encrypted with a newer secret than the stored one, so nothing was changed.
+        /// </summary>
+        [Description("Key version not higher")] KeyVersionNotHigher = 6,
     }
 }
